@@ -1,5 +1,5 @@
 auto S3511A::serialize(serializer& s) -> void {
-  s(std::span<n8>{data, size});
+  s(ram);
 
   s(cs);
   s(sio);

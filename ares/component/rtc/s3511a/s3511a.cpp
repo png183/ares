@@ -9,7 +9,7 @@ namespace ares {
 //increment RTC by said amount of seconds
 auto S3511A::load() -> void {
   n64 timestamp = 0;
-  for(auto n : range(8)) timestamp.byte(n) = data[8 + n];
+  for(auto n : range(8)) timestamp.byte(n) = ram.read(8 + n);
   if(!timestamp || !(timestamp + 1)) {  //new save file
     time_t t = time(0);
     struct tm tmm = *localtime(&t);
@@ -43,7 +43,7 @@ auto S3511A::load() -> void {
 //save time when game is unloaded
 auto S3511A::save() -> void {
   n64 timestamp = time(0);
-  for(auto n : range(8)) data[8 + n] = timestamp.byte(n);
+  for(auto n : range(8)) ram.write(8 + n, timestamp.byte(n));
 }
 
 auto S3511A::power() -> void {
@@ -58,6 +58,10 @@ auto S3511A::power() -> void {
   regSelect = 0;
   cmdLatched = 0;
   counter = 0;
+}
+
+auto S3511A::reset() -> void {
+  ram.reset();
 }
 
 auto S3511A::tickSecond() -> void {

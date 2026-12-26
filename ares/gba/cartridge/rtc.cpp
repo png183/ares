@@ -10,6 +10,11 @@ auto Cartridge::RTC::power() -> void {
   Thread::create(32'768, std::bind_front(&Cartridge::RTC::main, this));
 }
 
+auto Cartridge::RTC::reset() -> void {
+  S3511A::reset();
+  Thread::destroy();
+}
+
 auto Cartridge::RTC::main() -> void {
   if(++counter == 0) tickSecond();
   checkAlarm();

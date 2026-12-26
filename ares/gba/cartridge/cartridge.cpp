@@ -77,10 +77,10 @@ auto Cartridge::connect() -> void {
   }
 
   if(auto fp = pak->read("time.rtc")) {
-    has.rtc = true;
-    for(auto n : range(rtc.size)) rtc.data[n] = 0x00;
-    if(!fp->end()) fp->read(rtc.data, rtc.size);  //only load save file if already present
+    rtc.ram.allocate(18);
+    rtc.ram.load(fp);
     rtc.load();
+    has.rtc = true;
   }
 
   power();
@@ -92,7 +92,7 @@ auto Cartridge::disconnect() -> void {
   memory::fill<u8>(sram.data, sram.size);
   memory::fill<u8>(eeprom.data, eeprom.size);
   memory::fill<u8>(flash.data, flash.size);
-  memory::fill<u8>(rtc.data, rtc.size);
+  rtc.reset();
   has = {};
   pak.reset();
   node.reset();
@@ -116,7 +116,7 @@ auto Cartridge::save() -> void {
 
   if(auto fp = pak->write("time.rtc")) {
     rtc.save();
-    fp->write(rtc.data, rtc.size);
+    rtc.ram.save(fp);
   }
 }
 

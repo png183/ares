@@ -100,6 +100,7 @@ struct RTC : S3511A, Thread {
   //rtc.cpp
   auto irqLevel(bool value) -> void override;
   auto power() -> void;
+  auto reset() -> void;
   auto main() -> void;
   auto step(u32 clocks) -> void;
 

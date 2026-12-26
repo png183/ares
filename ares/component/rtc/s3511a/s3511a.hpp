@@ -9,8 +9,7 @@ struct S3511A {
   // bytes  7- 7: status register
   // bytes  8-15: last timestamp
   // bytes 16-17: alarm register
-  static constexpr u32 size = 18;
-  n8 data[size];
+  Memory::Writable<n8> ram;
 
   virtual auto irqLevel(bool value) -> void = 0;
 
@@ -18,6 +17,7 @@ struct S3511A {
   auto load() -> void;
   auto save() -> void;
   auto power() -> void;
+  auto reset() -> void;
   auto tickSecond() -> void;
   auto checkAlarm() -> void;
   auto readSIO() -> n1;
@@ -49,16 +49,16 @@ struct S3511A {
   n1  cmdLatched;
   n15 counter;
 
-  auto year()        -> n8& { return data[ 0]; }
-  auto month()       -> n8& { return data[ 1]; }
-  auto day()         -> n8& { return data[ 2]; }
-  auto weekday()     -> n8& { return data[ 3]; }
-  auto hour()        -> n8& { return data[ 4]; }
-  auto minute()      -> n8& { return data[ 5]; }
-  auto second()      -> n8& { return data[ 6]; }
-  auto status()      -> n8& { return data[ 7]; }
-  auto alarmHour()   -> n8& { return data[16]; }
-  auto alarmMinute() -> n8& { return data[17]; }
+  auto year()        -> n8& { return ram[ 0]; }
+  auto month()       -> n8& { return ram[ 1]; }
+  auto day()         -> n8& { return ram[ 2]; }
+  auto weekday()     -> n8& { return ram[ 3]; }
+  auto hour()        -> n8& { return ram[ 4]; }
+  auto minute()      -> n8& { return ram[ 5]; }
+  auto second()      -> n8& { return ram[ 6]; }
+  auto status()      -> n8& { return ram[ 7]; }
+  auto alarmHour()   -> n8& { return ram[16]; }
+  auto alarmMinute() -> n8& { return ram[17]; }
 };
 
 }
