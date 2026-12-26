@@ -1,4 +1,4 @@
-ares_components(v30mz m93lcx6)
+ares_components(v30mz m93lcx6 s3511a)
 
 ares_add_sources(
   CORE #

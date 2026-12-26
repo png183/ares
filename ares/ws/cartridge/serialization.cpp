@@ -37,14 +37,12 @@ auto Cartridge::serialize(serializer& s) -> void {
 
 auto Cartridge::RTC::serialize(serializer& s) -> void {
   Thread::serialize(s);
-  s(ram);
 
   s(command);
   s(active);
   s(ready);
   s(index);
   s(fetchedData);
-  s(counter);
 }
 
 auto Cartridge::KARNAK::serialize(serializer& s) -> void {

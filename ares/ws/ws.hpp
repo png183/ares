@@ -7,6 +7,7 @@
 
 #include <component/processor/v30mz/v30mz.hpp>
 #include <component/eeprom/m93lcx6/m93lcx6.hpp>
+#include <component/rtc/s3511a/s3511a.hpp>
 
 namespace ares::WonderSwan {
   #include <ares/inline.hpp>
