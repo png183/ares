@@ -97,7 +97,7 @@ auto S3511A::tickSecond() -> void {
   u32 bcdDaysInMonth[12] = {0x31, 0x28, 0x31, 0x30, 0x31, 0x30, 0x31, 0x31, 0x30, 0x31, 0x30, 0x31};
   if(year() && !(year() & 3)) bcdDaysInMonth[1]++;
 
-  if(bcdIncrement(day()) <= bcdDaysInMonth[month()]) return;
+  if(bcdIncrement(day()) <= bcdDaysInMonth[BCD::decode(month()) - 1]) return;
   day() = 1;
 
   if(bcdIncrement(month()) <= 0x12) return;
@@ -258,22 +258,22 @@ auto S3511A::writeRegister() -> void {
   case 2: {
     //DATETIME
     switch(index) {
-    case 0:  year()             = inBuffer; index++; break;
-    case 1:  month()            = inBuffer; index++; break;
-    case 2:  day()              = inBuffer; index++; break;
-    case 3:  weekday()          = inBuffer; index++; break;
-    case 4:  hour()             = inBuffer; index++; break;
-    case 5:  minute()           = inBuffer; index++; break;
-    default: second().bit(0,6)  = inBuffer.bit(0,6); break;
+    case 0:  year()   = inBuffer;        index++; break;
+    case 1:  month()  = inBuffer & 0x1f; index++; break;
+    case 2:  day()    = inBuffer & 0x3f; index++; break;
+    case 3:  weekday()= inBuffer & 0x07; index++; break;
+    case 4:  hour()   = inBuffer & 0xbf; index++; break;
+    case 5:  minute() = inBuffer & 0x7f; index++; break;
+    default: second() = inBuffer & 0x7f;          break;
     }
     break;
   }
   case 3: {
     //TIME
     switch(index) {
-    case 0:  hour()             = inBuffer; index++; break;
-    case 1:  minute()           = inBuffer; index++; break;
-    default: second().bit(0,6)  = inBuffer.bit(0,6); break;
+    case 0:  hour()   = inBuffer & 0xbf; index++; break;
+    case 1:  minute() = inBuffer & 0x7f; index++; break;
+    default: second() = inBuffer & 0x7f;          break;
     }
     break;
   }
